@@ -1,0 +1,25 @@
+"use client";
+
+import { type ComponentRenderProps } from "@json-render/react";
+import { useData } from "@json-render/react";
+import { getByPath } from "@json-render/core";
+
+export function List({ element, children }: ComponentRenderProps) {
+  const { dataPath, data } = element.props as {
+    dataPath?: string | null;
+    data?: Array<unknown> | null;
+  };
+  const { data: dataModel } = useData();
+  const listData =
+    data && Array.isArray(data)
+      ? data
+      : dataPath
+        ? (getByPath(dataModel, dataPath) as Array<unknown> | undefined)
+        : undefined;
+
+  if (!listData || !Array.isArray(listData)) {
+    return <div style={{ color: "var(--muted)" }}>No items</div>;
+  }
+
+  return <div>{children}</div>;
+}

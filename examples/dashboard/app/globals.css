@@ -1,0 +1,45 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --background: #e7f1f5;
+  --foreground: #004d69;
+  --card: #ffffff;
+  --border: #d1d5db;
+  --muted: #666666;
+  --radius: 8px;
+  --trusted-blue: #00739d;
+  --bright-sky: #1eb7df;
+  --transformative-teal: #038898;
+  --guiding-green: #26d1a0;
+  --confident-gold: #ffc000;
+  --creative-coral: #f15f5c;
+  --solid-black: #0e191e;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Brother 1816", "Avenir Next", "Helvetica Neue", sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--trusted-blue);
+  color: #ffffff;
+}
