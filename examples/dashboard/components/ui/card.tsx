@@ -1,52 +1,78 @@
 "use client";
 
+import * as React from "react";
 import { type ComponentRenderProps } from "@json-render/react";
+import { cn } from "@/lib/utils";
 
 export function Card({ element, children }: ComponentRenderProps) {
-  const { title, description, padding } = element.props as {
-    title?: string | null;
-    description?: string | null;
-    padding?: string | null;
-  };
-
-  const paddings: Record<string, string> = {
-    none: "0",
-    sm: "12px",
-    lg: "24px",
-  };
+  const { className } = element.props as React.HTMLAttributes<HTMLDivElement>;
 
   return (
     <div
-      style={{
-        background: "var(--card)",
-        border: "1px solid var(--border)",
-        borderRadius: "var(--radius)",
-      }}
-    >
-      {(title || description) && (
-        <div
-          style={{
-            padding: "16px 20px",
-            borderBottom: "1px solid var(--border)",
-          }}
-        >
-          {title && (
-            <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>
-              {title}
-            </h3>
-          )}
-          {description && (
-            <p
-              style={{ margin: "4px 0 0", fontSize: 14, color: "var(--muted)" }}
-            >
-              {description}
-            </p>
-          )}
-        </div>
+      className={cn(
+        "rounded-lg border bg-card text-card-foreground shadow-sm",
+        className,
       )}
-      <div style={{ padding: paddings[padding || ""] || "16px" }}>
-        {children}
-      </div>
+    >
+      {children}
+    </div>
+  );
+}
+
+export function CardHeader({ element, children }: ComponentRenderProps) {
+  const { className } = element.props as React.HTMLAttributes<HTMLDivElement>;
+
+  return (
+    <div className={cn("flex flex-col space-y-1.5 p-6", className)}>
+      {children}
+    </div>
+  );
+}
+
+export function CardTitle({ element, children }: ComponentRenderProps) {
+  const { className, text } =
+    element.props as React.HTMLAttributes<HTMLHeadingElement> & {
+      text?: string | null;
+    };
+
+  return (
+    <h3
+      className={cn(
+        "text-2xl font-semibold leading-none tracking-tight",
+        className,
+      )}
+    >
+      {children ?? text}
+    </h3>
+  );
+}
+
+export function CardDescription({ element, children }: ComponentRenderProps) {
+  const { className, text, content } =
+    element.props as React.HTMLAttributes<HTMLParagraphElement> & {
+      text?: string | null;
+      content?: string | null;
+    };
+
+  return (
+    <p className={cn("text-sm text-muted-foreground", className)}>
+      {children ?? text ?? content}
+    </p>
+  );
+}
+
+export function CardContent({ element, children }: ComponentRenderProps) {
+  const { className } = element.props as React.HTMLAttributes<HTMLDivElement>;
+
+  return <div className={cn("p-6 pt-0", className)}>{children}</div>;
+}
+
+export function CardFooter({ element, children }: ComponentRenderProps) {
+  const { className } = element.props as React.HTMLAttributes<HTMLDivElement>;
+
+  return (
+    <div className={cn("flex items-center p-6 pt-0", className)}>
+      {children}
     </div>
   );
 }

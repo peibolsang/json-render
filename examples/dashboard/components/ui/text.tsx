@@ -1,20 +1,40 @@
 "use client";
 
 import { type ComponentRenderProps } from "@json-render/react";
+import { cn } from "@/lib/utils";
 
 export function Text({ element }: ComponentRenderProps) {
-  const { content, variant } = element.props as {
+  const { content, variant, color, className } = element.props as {
     content: string;
     variant?: string | null;
+    color?: string | null;
+    className?: string | null;
   };
+
+  const variants: Record<string, string> = {
+    body: "text-base",
+    caption: "text-sm",
+    label: "text-xs uppercase tracking-wide",
+  };
+
   const colors: Record<string, string> = {
-    default: "var(--foreground)",
-    muted: "var(--muted)",
-    success: "#22c55e",
-    warning: "#eab308",
-    error: "#ef4444",
+    default: "text-foreground",
+    muted: "text-muted-foreground",
+    success: "text-emerald-500",
+    warning: "text-amber-500",
+    danger: "text-red-500",
   };
+
   return (
-    <p style={{ margin: 0, color: colors[variant || "default"] }}>{content}</p>
+    <p
+      className={cn(
+        "m-0",
+        variants[variant || "body"],
+        colors[color || "default"],
+        className,
+      )}
+    >
+      {content}
+    </p>
   );
 }

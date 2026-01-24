@@ -1,48 +1,45 @@
 "use client";
 
+import * as React from "react";
 import { type ComponentRenderProps } from "@json-render/react";
-import { useData } from "@json-render/react";
-import { getByPath } from "@json-render/core";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/utils";
 
-function useResolvedValue<T>(
-  value: T | { path: string } | null | undefined,
-): T | undefined {
-  const { data } = useData();
-  if (value === null || value === undefined) return undefined;
-  if (typeof value === "object" && "path" in value) {
-    return getByPath(data, value.path) as T | undefined;
-  }
-  return value as T;
+const badgeVariants = cva(
+  "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+  {
+    variants: {
+      variant: {
+        default:
+          "border-transparent bg-primary text-primary-foreground hover:bg-primary/80",
+        secondary:
+          "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
+        destructive:
+          "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
+        outline: "text-foreground",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  },
+);
+
+interface BadgeProps
+  extends
+    React.HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof badgeVariants> {
+  text?: string;
 }
 
-export function Badge({ element }: ComponentRenderProps) {
-  const { text, variant } = element.props as {
-    text: string | { path: string };
-    variant?: string | null;
-  };
-  const resolvedText = useResolvedValue(text);
-
-  const colors: Record<string, string> = {
-    default: "var(--foreground)",
-    success: "#22c55e",
-    warning: "#eab308",
-    error: "#ef4444",
-    info: "var(--muted)",
-  };
+export function Badge({ element, children }: ComponentRenderProps) {
+  const { variant, className, text } = element.props as BadgeProps;
 
   return (
-    <span
-      style={{
-        display: "inline-block",
-        padding: "2px 8px",
-        borderRadius: 12,
-        fontSize: 12,
-        fontWeight: 500,
-        background: "var(--border)",
-        color: colors[variant || "default"],
-      }}
-    >
-      {resolvedText}
+    <span className={cn(badgeVariants({ variant }), className)}>
+      {children ?? text}
     </span>
   );
 }
+
+export { badgeVariants };

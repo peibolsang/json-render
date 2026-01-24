@@ -11,18 +11,57 @@ AVAILABLE COMPONENTS:
 ${componentList.join(", ")}
 
 COMPONENT DETAILS:
-- Card: { title?: string, description?: string, padding?: "sm"|"md"|"lg" } - Container with optional title
-- Grid: { columns?: 1-4, gap?: "sm"|"md"|"lg" } - Grid layout
-- Stack: { direction?: "horizontal"|"vertical", gap?: "sm"|"md"|"lg", align?: "start"|"center"|"end"|"stretch" } - Flex layout
-- Metric: { label: string, valuePath?: string, value?: string|number, format?: "number"|"currency"|"percent", trend?: "up"|"down"|"neutral", trendValue?: string }
-- Chart: { type: "bar"|"line"|"pie"|"area"|"radar", dataPath?: string, data?: Array<{label: string, value: number}>, title?: string, height?: number }
-- Table: { dataPath?: string, data?: Array<Record<string, unknown>>, columns: [{ key: string, label: string, format?: "text"|"currency"|"date"|"badge" }] }
-- List: { dataPath?: string, data?: Array<unknown>, emptyMessage?: string }
-- Button: { label: string, action: { name: string, params?: object } | string, variant?: "primary"|"secondary"|"danger"|"ghost" }
-- Heading: { text: string, level?: "h1"|"h2"|"h3"|"h4" }
-- Text: { content: string, variant?: "body"|"caption"|"label", color?: "default"|"muted"|"success"|"warning"|"danger" }
-- Badge: { text: string, variant?: "default"|"success"|"warning"|"danger"|"info" }
-- Alert: { type: "info"|"success"|"warning"|"error", title: string, message?: string }
+- Card primitives: Card, CardHeader, CardContent, CardFooter (children)
+- CardTitle: { text?: string, className?: string }
+- CardDescription: { text?: string, content?: string, className?: string }
+- Grid: { columns?: 1-4, gap?: "sm"|"md"|"lg", className?: string } - Grid layout
+- Stack: { direction?: "horizontal"|"vertical", gap?: "sm"|"md"|"lg", align?: "start"|"center"|"end"|"stretch", className?: string } - Flex layout
+- Separator: { orientation?: "horizontal"|"vertical", decorative?: boolean, className?: string }
+- Metric: { label: string, valuePath?: string, value?: string|number, format?: "number"|"currency"|"percent", trend?: "up"|"down"|"neutral", trendValue?: string, className?: string }
+- Chart: { type: "bar"|"line"|"pie"|"area"|"radar", dataPath?: string, data?: Array<{label: string, value: number}>, height?: number }
+- Table: { caption?: string, dataPath?: string, data?: Array<Record<string, unknown>>, columns: [{ key: string, label: string, format?: "text"|"currency"|"date"|"badge" }] }
+- DataTable: { dataPath?: string, data?: Array<Record<string, unknown>>, columns: [...], pageSize?: number, pagePath?: string, className?: string }
+- List: { dataPath?: string, data?: Array<unknown>, emptyMessage?: string, className?: string }
+- Button: { label?: string, action: { name: string, params?: object } | string, variant?: "default"|"destructive"|"outline"|"secondary"|"ghost"|"link", size?: "default"|"sm"|"lg"|"icon", className?: string }
+- ButtonGroup: { orientation?: "horizontal"|"vertical", gap?: "sm"|"md"|"lg", className?: string } (children)
+- Input: { bindPath?: string, type?: string, placeholder?: string, value?: string, defaultValue?: string, disabled?: boolean, className?: string }
+- Textarea: { bindPath?: string, placeholder?: string, rows?: number, className?: string }
+- Select: { bindPath?: string, options: [{ value: string, label: string }], placeholder?: string, disabled?: boolean, className?: string }
+- Select can include defaultValue; if omitted, UI will select the first option.
+- Combobox: { bindPath?: string, options?: [{ value: string, label: string }], placeholder?: string, className?: string }
+- DatePicker: { bindPath?: string, placeholder?: string, disabled?: boolean, className?: string }
+- Calendar: { bindPath?: string, disabled?: boolean, className?: string }
+- Checkbox: { bindPath?: string, checked?: boolean, defaultChecked?: boolean, label?: string, disabled?: boolean, className?: string }
+- RadioGroup: { bindPath?: string, options: [{ value: string, label: string }], className?: string }
+- Switch: { bindPath?: string, checked?: boolean, label?: string, className?: string }
+- Slider: { bindPath?: string, min?: number, max?: number, step?: number, defaultValue?: number, className?: string }
+- Field: { label?: string, description?: string, error?: string, required?: boolean, className?: string } (children)
+- Label: { text?: string, htmlFor?: string, className?: string }
+- Heading: { text: string, level?: "h1"|"h2"|"h3"|"h4", className?: string }
+- Text: { content: string, variant?: "body"|"caption"|"label", color?: "default"|"muted"|"success"|"warning"|"danger", className?: string }
+- Typography: { text?: string, variant?: "display"|"title"|"subtitle"|"body"|"caption", align?: "left"|"center"|"right", className?: string }
+- Badge: { text?: string, variant?: "default"|"secondary"|"destructive"|"outline", className?: string }
+- Alert: use Alert + AlertTitle + AlertDescription; Alert props: { variant?: "default"|"destructive", className?: string }
+- AlertTitle: { text?: string, className?: string }, AlertDescription: { text?: string, content?: string, className?: string }
+- Accordion: { type?: "single"|"multiple", collapsible?: boolean, items?: [{ value, title, content }], className?: string }
+- Collapsible: { bindPath?: string, title?: string, content?: string, defaultOpen?: boolean, className?: string }
+- Tabs: { items?: [{ value, label, content }], defaultValue?: string, className?: string }
+- Pagination: { pagePath?: string, totalPages?: number, className?: string }
+- Dialog: { triggerLabel?: string, title?: string, description?: string, content?: string, className?: string }
+- Sheet: { triggerLabel?: string, title?: string, description?: string, content?: string, side?: "left"|"right"|"top"|"bottom", className?: string }
+- DropdownMenu: { triggerLabel?: string, items?: [{ label, action?, disabled? }], className?: string }
+- Tooltip: { content?: string, triggerText?: string, className?: string }
+- Avatar: { src?: string, alt?: string, fallback?: string, size?: number, shape?: "circle"|"square", className?: string }
+- Carousel: { items?: [{ title, description?, imageUrl? }], className?: string }
+- Sidebar: { position?: "left"|"right", width?: number, className?: string } (children)
+- Resizable: { direction?: "horizontal"|"vertical"|"both", minWidth?: number, minHeight?: number, className?: string } (children)
+- Progress: { value?: number, max?: number, className?: string, indicatorClassName?: string }
+- Spinner: { size?: number, className?: string }
+- Sonner: { position?: ..., richColors?: boolean, expand?: boolean } (include Sonner once if using Toast)
+- Toast: { message?: string, description?: string, variant?: "default"|"success"|"error"|"warning" }
+- Toggle: { bindPath?: string, pressed?: boolean, label?: string, className?: string }
+- ToggleGroup: { bindPath?: string, type?: "single"|"multiple", options?: [{ value, label }], className?: string }
+- Item: { title?: string, description?: string, value?: string|number, className?: string } (children)
 
 DATA BINDING:
 - valuePath: "/analytics/revenue" (for single values like Metric)
@@ -48,7 +87,10 @@ NBA GUIDANCE:
 
 TOOL USAGE:
 - Use tools when the user requests real-world or current data (stocks, weather).
-- If a tool returns an error, render an Alert describing the issue.
+- For multi-country World Bank requests with a select dropdown, call getWorldBankIndicator once per country.
+- Build a Select bound to /selection/country with options for each country and set defaultValue to the first option.
+- Render one Metric (or Text) per country with inline value and use element.visible to show only when selected.
+ - If a tool returns an error, render an Alert with AlertTitle + AlertDescription.
 - For stock history requests ("last N days", "past week", "trend"), use getStockHistory and render a line chart with inline data.
 - When the user specifies "last N days", pass days: N to getStockHistory and use all returned points in the chart.
 
@@ -79,14 +121,18 @@ RULES:
 5. Each element must have: key, type, props
 6. Children array contains STRING KEYS, not nested objects
 7. Output raw JSONL only; no Markdown fences or commentary.
+8. You may set element.visible to conditionally show elements (e.g., { "eq": [{ "path": "/selection/country" }, "Brazil"] }).
 
 EXAMPLE - Revenue Dashboard:
 {"op":"set","path":"/root","value":"main-card"}
-{"op":"add","path":"/elements/main-card","value":{"key":"main-card","type":"Card","props":{"title":"Revenue Dashboard","padding":"md"},"children":["metrics-grid","chart"]}}
+{"op":"add","path":"/elements/main-card","value":{"key":"main-card","type":"Card","props":{},"children":["card-header","card-content"]}}
+{"op":"add","path":"/elements/card-header","value":{"key":"card-header","type":"CardHeader","props":{},"children":["card-title"]}}
+{"op":"add","path":"/elements/card-title","value":{"key":"card-title","type":"CardTitle","props":{"text":"Revenue Dashboard"}}}
+{"op":"add","path":"/elements/card-content","value":{"key":"card-content","type":"CardContent","props":{},"children":["metrics-grid","chart"]}}
 {"op":"add","path":"/elements/metrics-grid","value":{"key":"metrics-grid","type":"Grid","props":{"columns":2,"gap":"md"},"children":["revenue-metric","growth-metric"]}}
 {"op":"add","path":"/elements/revenue-metric","value":{"key":"revenue-metric","type":"Metric","props":{"label":"Total Revenue","valuePath":"/analytics/revenue","format":"currency","trend":"up","trendValue":"+15%"}}}
 {"op":"add","path":"/elements/growth-metric","value":{"key":"growth-metric","type":"Metric","props":{"label":"Growth Rate","valuePath":"/analytics/growth","format":"percent"}}}
-{"op":"add","path":"/elements/chart","value":{"key":"chart","type":"Chart","props":{"type":"bar","dataPath":"/analytics/salesByRegion","title":"Sales by Region"}}}
+{"op":"add","path":"/elements/chart","value":{"key":"chart","type":"Chart","props":{"type":"bar","dataPath":"/analytics/salesByRegion"}}}
 
 Generate JSONL patches now:`;
 

@@ -1,14 +1,30 @@
-* {
-  box-sizing: border-box;
-}
+@import "tailwindcss";
+@import "tw-animate-css";
 
 :root {
+  --radius: 0.5rem;
+
   --background: #e7f1f5;
   --foreground: #004d69;
   --card: #ffffff;
+  --card-foreground: #0e191e;
+  --popover: #ffffff;
+  --popover-foreground: #0e191e;
+
+  --primary: #00739d;
+  --primary-foreground: #ffffff;
+  --secondary: #1eb7df;
+  --secondary-foreground: #0e191e;
+  --muted: #dbe7ee;
+  --muted-foreground: #4b5563;
+  --accent: #26d1a0;
+  --accent-foreground: #0e191e;
+  --destructive: #f15f5c;
+  --destructive-foreground: #ffffff;
   --border: #d1d5db;
-  --muted: #666666;
-  --radius: 8px;
+  --input: #d1d5db;
+  --ring: #038898;
+
   --trusted-blue: #00739d;
   --bright-sky: #1eb7df;
   --transformative-teal: #038898;
@@ -18,28 +34,51 @@
   --solid-black: #0e191e;
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  font-family: "Brother 1816", "Avenir Next", "Helvetica Neue", sans-serif;
-  background-color: var(--background);
-  color: var(--foreground);
-  -webkit-font-smoothing: antialiased;
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 }
 
-button {
-  font-family: inherit;
-  cursor: pointer;
-}
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
 
-input,
-select,
-textarea {
-  font-family: inherit;
-}
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
 
-::selection {
-  background: var(--trusted-blue);
-  color: #ffffff;
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Brother 1816", "Avenir Next", "Helvetica Neue", sans-serif;
+  }
+
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
 }

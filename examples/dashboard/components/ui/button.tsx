@@ -1,16 +1,71 @@
 "use client";
 
-import React from "react";
+import * as React from "react";
+import { Slot } from "@radix-ui/react-slot";
 import { type ComponentRenderProps } from "@json-render/react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/utils";
 
-export function Button({ element, onAction, loading }: ComponentRenderProps) {
-  const { label, variant, action, disabled, message } = element.props as {
-    label: string;
-    variant?: string | null;
-    action: string | { name: string; params?: Record<string, unknown> | null };
-    disabled?: boolean | null;
-    message?: string | null;
-  };
+const buttonVariants = cva(
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 ring-offset-background",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        destructive:
+          "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+        outline:
+          "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+        secondary:
+          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+        ghost: "hover:bg-accent hover:text-accent-foreground",
+        link: "text-primary underline-offset-4 hover:underline",
+      },
+      size: {
+        default: "h-10 px-4 py-2",
+        sm: "h-9 rounded-md px-3",
+        lg: "h-11 rounded-md px-8",
+        icon: "h-10 w-10",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  },
+);
+
+type ButtonAction =
+  | string
+  | { name: string; params?: Record<string, unknown> | null };
+
+interface ButtonProps
+  extends
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
+    VariantProps<typeof buttonVariants> {
+  asChild?: boolean;
+  action?: ButtonAction | null;
+  message?: string | null;
+  label?: string;
+}
+
+export function Button({
+  element,
+  onAction,
+  loading,
+  children,
+}: ComponentRenderProps) {
+  const {
+    action,
+    disabled,
+    message,
+    variant,
+    size,
+    className,
+    label,
+    asChild,
+    type,
+  } = element.props as ButtonProps;
 
   const resolvedAction = typeof action === "string" ? { name: action } : action;
   const actionWithParams =
@@ -23,41 +78,20 @@ export function Button({ element, onAction, loading }: ComponentRenderProps) {
         }
       : resolvedAction;
 
-  const variants: Record<string, React.CSSProperties> = {
-    primary: {
-      background: "var(--trusted-blue)",
-      color: "#ffffff",
-      border: "none",
-    },
-    secondary: {
-      background: "transparent",
-      color: "var(--foreground)",
-      border: "1px solid var(--border)",
-    },
-    danger: {
-      background: "var(--creative-coral)",
-      color: "#fff",
-      border: "none",
-    },
-    ghost: { background: "transparent", color: "var(--muted)", border: "none" },
-  };
+  const Comp = asChild ? Slot : "button";
 
   return (
-    <button
+    <Comp
+      type={type ?? "button"}
       onClick={() =>
         !disabled && actionWithParams && onAction?.(actionWithParams)
       }
       disabled={!!disabled || loading}
-      style={{
-        padding: "8px 16px",
-        borderRadius: "var(--radius)",
-        fontSize: 14,
-        fontWeight: 500,
-        opacity: disabled ? 0.5 : 1,
-        ...variants[variant || "primary"],
-      }}
+      className={cn(buttonVariants({ variant, size }), className)}
     >
-      {loading ? "Loading..." : label}
-    </button>
+      {loading ? "Loading..." : (children ?? label)}
+    </Comp>
   );
 }
+
+export { buttonVariants };

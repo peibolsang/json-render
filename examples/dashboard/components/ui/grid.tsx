@@ -3,9 +3,10 @@
 import { type ComponentRenderProps } from "@json-render/react";
 
 export function Grid({ element, children }: ComponentRenderProps) {
-  const { columns, gap } = element.props as {
+  const { columns, gap, className } = element.props as {
     columns?: number | null;
     gap?: string | null;
+    className?: string | null;
   };
   const gaps: Record<string, string> = {
     none: "0",
@@ -21,6 +22,7 @@ export function Grid({ element, children }: ComponentRenderProps) {
         gridTemplateColumns: `repeat(${columns || 2}, 1fr)`,
         gap: gaps[gap || "md"],
       }}
+      className={className ?? undefined}
     >
       {children}
     </div>

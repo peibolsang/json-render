@@ -3,9 +3,10 @@
 import { type ComponentRenderProps } from "@json-render/react";
 import { useData } from "@json-render/react";
 import { getByPath } from "@json-render/core";
+import { cn } from "@/lib/utils";
 
 export function Metric({ element }: ComponentRenderProps) {
-  const { label, valuePath, value, format, trend, trendValue } =
+  const { label, valuePath, value, format, trend, trendValue, className } =
     element.props as {
       label: string;
       valuePath?: string | null;
@@ -13,6 +14,7 @@ export function Metric({ element }: ComponentRenderProps) {
       format?: string | null;
       trend?: string | null;
       trendValue?: string | null;
+      className?: string | null;
     };
 
   const { data } = useData();
@@ -39,20 +41,18 @@ export function Metric({ element }: ComponentRenderProps) {
   }
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-      <span style={{ fontSize: 14, color: "var(--muted)" }}>{label}</span>
-      <span style={{ fontSize: 32, fontWeight: 600 }}>{displayValue}</span>
+    <div className={cn("flex flex-col gap-1", className)}>
+      <span className="text-sm text-muted-foreground">{label}</span>
+      <span className="text-3xl font-semibold">{displayValue}</span>
       {(trend || trendValue) && (
         <span
-          style={{
-            fontSize: 14,
-            color:
-              trend === "up"
-                ? "#22c55e"
-                : trend === "down"
-                  ? "#ef4444"
-                  : "var(--muted)",
-          }}
+          className={
+            trend === "up"
+              ? "text-sm text-emerald-500"
+              : trend === "down"
+                ? "text-sm text-red-500"
+                : "text-sm text-muted-foreground"
+          }
         >
           {trend === "up" ? "+" : trend === "down" ? "-" : ""}
           {trendValue}

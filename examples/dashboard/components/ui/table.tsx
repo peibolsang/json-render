@@ -3,9 +3,11 @@
 import { type ComponentRenderProps } from "@json-render/react";
 import { useData } from "@json-render/react";
 import { getByPath } from "@json-render/core";
+import { badgeVariants } from "./badge";
 
 export function Table({ element }: ComponentRenderProps) {
-  const { title, dataPath, data, columns } = element.props as {
+  const { caption, title, dataPath, data, columns } = element.props as {
+    caption?: string | null;
     title?: string | null;
     dataPath?: string | null;
     data?: Array<Record<string, unknown>> | null;
@@ -39,16 +41,7 @@ export function Table({ element }: ComponentRenderProps) {
     }
     if (format === "badge") {
       return (
-        <span
-          style={{
-            padding: "2px 8px",
-            borderRadius: 12,
-            fontSize: 12,
-            fontWeight: 500,
-            background: "var(--border)",
-            color: "var(--foreground)",
-          }}
-        >
+        <span className={badgeVariants({ variant: "secondary" })}>
           {String(value)}
         </span>
       );
@@ -57,46 +50,30 @@ export function Table({ element }: ComponentRenderProps) {
   };
 
   return (
-    <div>
-      {title && (
-        <h4 style={{ margin: "0 0 16px", fontSize: 14, fontWeight: 600 }}>
-          {title}
-        </h4>
-      )}
-      <table style={{ width: "100%", borderCollapse: "collapse" }}>
-        <thead>
+    <div className="w-full overflow-auto">
+      <table className="w-full caption-bottom text-sm">
+        {(caption || title) && (
+          <caption className="mt-4 text-sm text-muted-foreground">
+            {caption ?? title}
+          </caption>
+        )}
+        <thead className="[&_tr]:border-b">
           <tr>
             {columns.map((col) => (
               <th
                 key={col.key}
-                style={{
-                  textAlign: "left",
-                  padding: "12px 8px",
-                  borderBottom: "1px solid var(--border)",
-                  fontSize: 12,
-                  fontWeight: 500,
-                  color: "var(--muted)",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.05em",
-                }}
+                className="h-12 px-4 text-left align-middle text-xs font-medium uppercase tracking-wide text-muted-foreground"
               >
                 {col.label}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody className="[&_tr:last-child]:border-0">
           {tableData.map((row, i) => (
-            <tr key={i}>
+            <tr key={i} className="border-b">
               {columns.map((col) => (
-                <td
-                  key={col.key}
-                  style={{
-                    padding: "12px 8px",
-                    borderBottom: "1px solid var(--border)",
-                    fontSize: 14,
-                  }}
-                >
+                <td key={col.key} className="p-4 align-middle">
                   {formatCell(row[col.key], col.format)}
                 </td>
               ))}

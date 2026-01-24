@@ -9,14 +9,10 @@ export function Empty({ element }: ComponentRenderProps) {
   };
 
   return (
-    <div style={{ textAlign: "center", padding: "40px 20px" }}>
-      <h3 style={{ margin: "0 0 8px", fontSize: 16, fontWeight: 600 }}>
-        {title}
-      </h3>
+    <div className="py-10 text-center">
+      <h3 className="mb-2 text-base font-semibold">{title}</h3>
       {description && (
-        <p style={{ margin: 0, fontSize: 14, color: "var(--muted)" }}>
-          {description}
-        </p>
+        <p className="text-sm text-muted-foreground">{description}</p>
       )}
     </div>
   );

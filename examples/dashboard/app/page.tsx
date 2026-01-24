@@ -57,149 +57,182 @@ function DashboardContent() {
   return (
     <div
       style={{
-        maxWidth: 960,
-        margin: "0 auto",
-        padding: "48px 24px",
-        minHeight: "100vh",
+        width: "100%",
+        height: "100vh",
+        padding: "32px 24px",
         display: "flex",
         flexDirection: "column",
+        gap: 24,
+        overflow: "hidden",
       }}
     >
-      <header style={{ marginBottom: 48 }}>
+      <div style={{ flexShrink: 0 }}>
         <h1
           style={{
             margin: 0,
-            fontSize: 32,
+            fontSize: 24,
             fontWeight: 600,
             letterSpacing: "-0.02em",
           }}
         >
           UI Generator Demo
         </h1>
-        <p style={{ margin: "8px 0 0", color: "var(--muted)", fontSize: 16 }}>
-          Generate components dynamically from the catalog, using real data.
-        </p>
-      </header>
-
-      <form onSubmit={handleSubmit} style={{ marginBottom: 32 }}>
-        <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
-          <input
-            type="text"
-            value={prompt}
-            onChange={(e) => setPrompt(e.target.value)}
-            placeholder="Describe what you want..."
-            disabled={isStreaming}
-            style={{
-              flex: 1,
-              padding: "12px 16px",
-              background: "var(--card)",
-              border: "1px solid var(--border)",
-              borderRadius: "var(--radius)",
-              color: "var(--foreground)",
-              fontSize: 16,
-              outline: "none",
-            }}
-          />
-          <button
-            type="submit"
-            disabled={isStreaming || !prompt.trim()}
-            style={{
-              padding: "12px 24px",
-              background: isStreaming ? "var(--muted)" : "var(--trusted-blue)",
-              color: "#ffffff",
-              border: "none",
-              borderRadius: "var(--radius)",
-              fontSize: 16,
-              fontWeight: 500,
-              opacity: isStreaming || !prompt.trim() ? 0.5 : 1,
-            }}
-          >
-            {isStreaming ? "Generating..." : "Go"}
-          </button>
-          {hasElements && (
-            <>
-              <button
-                type="button"
-                onClick={clear}
-                style={{
-                  padding: "12px 16px",
-                  background: "var(--confident-gold)",
-                  color: "var(--solid-black)",
-                  border: "1px solid var(--confident-gold)",
-                  borderRadius: "var(--radius)",
-                  fontSize: 16,
-                }}
-              >
-                Clear
-              </button>
-            </>
-          )}
-        </div>
-
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          {examples.map((ex) => (
-            <button
-              key={ex}
-              type="button"
-              onClick={() => setPrompt(ex)}
-              style={{
-                padding: "6px 12px",
-                background: "var(--card)",
-                color: "var(--muted)",
-                border: "1px solid var(--border)",
-                borderRadius: "var(--radius)",
-                fontSize: 13,
-              }}
-            >
-              {ex}
-            </button>
-          ))}
-        </div>
-      </form>
-
-      {error && (
-        <div
+        <p
           style={{
-            padding: 16,
-            marginBottom: 24,
-            background: "var(--card)",
-            border: "1px solid var(--border)",
-            borderRadius: "var(--radius)",
-            color: "#ef4444",
+            margin: "8px 0 0",
+            color: "var(--muted-foreground)",
             fontSize: 14,
           }}
         >
-          {error.message}
-        </div>
-      )}
+          Generate components dynamically from the catalog, using real data.
+        </p>
+      </div>
 
       <div
         style={{
+          display: "flex",
+          gap: 24,
           flex: 1,
-          minHeight: 300,
-          padding: 24,
-          background: "var(--card)",
-          border: "1px solid var(--border)",
-          borderRadius: "var(--radius)",
+          minHeight: 0,
+          alignItems: "stretch",
         }}
       >
-        {!hasElements && !isStreaming ? (
-          <div
-            style={{
-              textAlign: "center",
-              padding: "60px 20px",
-              color: "var(--muted)",
-            }}
+        <aside
+          style={{
+            width: "25%",
+            minWidth: 260,
+            display: "flex",
+            flexDirection: "column",
+            gap: 16,
+            overflowY: "auto",
+            flexShrink: 0,
+          }}
+        >
+          <form
+            onSubmit={handleSubmit}
+            style={{ display: "flex", flexDirection: "column", gap: 12 }}
           >
-            <p style={{ margin: 0 }}>Enter a prompt to generate a widget</p>
+            <textarea
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              placeholder="Describe what you want..."
+              disabled={isStreaming}
+              rows={8}
+              style={{
+                width: "100%",
+                resize: "vertical",
+                padding: "12px 14px",
+                background: "var(--card)",
+                border: "1px solid var(--border)",
+                borderRadius: "var(--radius)",
+                color: "var(--foreground)",
+                fontSize: 15,
+                outline: "none",
+              }}
+            />
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              <button
+                type="submit"
+                disabled={isStreaming || !prompt.trim()}
+                style={{
+                  padding: "10px 18px",
+                  background: !prompt.trim()
+                    ? "var(--muted-foreground)"
+                    : "var(--trusted-blue)",
+                  color: "#ffffff",
+                  border: "none",
+                  borderRadius: "var(--radius)",
+                  fontSize: 15,
+                  fontWeight: 500,
+                  opacity: isStreaming ? 0.85 : 1,
+                }}
+              >
+                {isStreaming ? "Generating..." : "Go"}
+              </button>
+              {hasElements && (
+                <button
+                  type="button"
+                  onClick={clear}
+                  style={{
+                    padding: "10px 16px",
+                    background: "var(--confident-gold)",
+                    color: "var(--solid-black)",
+                    border: "1px solid var(--confident-gold)",
+                    borderRadius: "var(--radius)",
+                    fontSize: 15,
+                  }}
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+          </form>
+
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            {examples.map((ex) => (
+              <button
+                key={ex}
+                type="button"
+                onClick={() => setPrompt(ex)}
+                style={{
+                  padding: "6px 10px",
+                  background: "var(--card)",
+                  color: "var(--muted-foreground)",
+                  border: "1px solid var(--border)",
+                  borderRadius: "999px",
+                  fontSize: 12,
+                }}
+              >
+                {ex}
+              </button>
+            ))}
           </div>
-        ) : tree ? (
-          <Renderer
-            tree={tree}
-            registry={componentRegistry}
-            loading={isStreaming}
-          />
-        ) : null}
+
+          {error && (
+            <div
+              style={{
+                padding: 12,
+                background: "var(--card)",
+                border: "1px solid var(--border)",
+                borderRadius: "var(--radius)",
+                color: "#ef4444",
+                fontSize: 13,
+              }}
+            >
+              {error.message}
+            </div>
+          )}
+        </aside>
+
+        <section
+          style={{
+            width: "75%",
+            flex: 1,
+            padding: 24,
+            background: "var(--card)",
+            border: "1px solid var(--border)",
+            borderRadius: "var(--radius)",
+            overflow: "hidden",
+          }}
+        >
+          {!hasElements && !isStreaming ? (
+            <div
+              style={{
+                textAlign: "center",
+                padding: "60px 20px",
+                color: "var(--muted-foreground)",
+              }}
+            >
+              <p style={{ margin: 0 }}>Enter a prompt to generate a widget</p>
+            </div>
+          ) : tree ? (
+            <Renderer
+              tree={tree}
+              registry={componentRegistry}
+              loading={isStreaming}
+            />
+          ) : null}
+        </section>
       </div>
 
       {hasElements && (

@@ -3,10 +3,11 @@
 import { type ComponentRenderProps } from "@json-render/react";
 
 export function Stack({ element, children }: ComponentRenderProps) {
-  const { direction, gap, align } = element.props as {
+  const { direction, gap, align, className } = element.props as {
     direction?: string | null;
     gap?: string | null;
     align?: string | null;
+    className?: string | null;
   };
   const gaps: Record<string, string> = {
     none: "0",
@@ -29,6 +30,7 @@ export function Stack({ element, children }: ComponentRenderProps) {
         gap: gaps[gap || "md"],
         alignItems: alignments[align || "stretch"],
       }}
+      className={className ?? undefined}
     >
       {children}
     </div>
